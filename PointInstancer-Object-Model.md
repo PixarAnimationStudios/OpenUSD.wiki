@@ -7,5 +7,5 @@ This document attempts to define the motivation and expected behaviors for the P
 
 # PointInstancer Behaviors
 
-At its core, the PointInstancer is the same as most derivations of the 
+The proposed PointInstancer schema is very similar to [Houdini's point instancing scheme](http://www.sidefx.com/docs/houdini15.0/copy/instanceattrs), with a few simplifications in terms of specifying the per-instance transforms, and a few extra features designed to meet the needs of migrating this kind of data down a CG pipeline.  The PointInstancer schema must meet the needs of our sets/environments department, and the needs of our FX department.
  
