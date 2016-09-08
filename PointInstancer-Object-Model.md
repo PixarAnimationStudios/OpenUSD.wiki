@@ -17,6 +17,27 @@ The sets department relies on PointInstancers for dressing large numbers of simp
 * Forests
 
 The requirements deriving from these needs, beyond the most basic, that the encoding (and decoding of it) must scale, are:
-* *Prototypes must be animatable* - which means that if the sources for the prototypes on the UsdStage have timeSampled animation, it will be honored. This allows us to apply "keep alive" or simulated, wind-driven motion to trees and other vegetation scattered in PointInstancers.
-* *PointInstancer prototypes can themselves contain PointInstancers* - or stated more broadly, there is no restriction on what geometry a prototype can contain, or limit to its complexity.  In the forest example, we are PointInstancing trees, each of which may have one or more PointInstancers as part of its own geometry.  For added scalability, typically each prototype itself will be a [native, scene-level instance](http://openusd.org/docs/USD-Glossary.html#USDGlossary-Instancing). This took several iterations to get working properly in Hydra and Katana, but now does, with the internal version of this proposed schema.
-* *Must be able to sparsely 'promote' instances* - typically an environment will be liad out and referenced into sequences prior to knowing where action will take place.  Often, some number of PointInstancer-dressed models must interact with characters, which is difficult.  Therefore, we must facilitate "promoting" an instance into full, hero geometry that can be collided against, deformed, etc.  To facilitate this, the schema must minimally provide a means of sparsely pruning out certain, identified instances without needing to re-author all of the vectorized transformation-related attributes and primvars.  
+* **Prototypes must be animatable** - which means that if the sources for the prototypes on the UsdStage have timeSampled animation, it will be honored. This allows us to apply "keep alive" or simulated, wind-driven motion to trees and other vegetation scattered in PointInstancers.
+* **PointInstancer prototypes can themselves contain PointInstancers** - or stated more broadly, there is no restriction on what geometry a prototype can contain, or limit to its complexity.  In the forest example, we are PointInstancing trees, each of which may have one or more PointInstancers as part of its own geometry.  For added scalability, typically each prototype itself will be a [native, scene-level instance](http://openusd.org/docs/USD-Glossary.html#USDGlossary-Instancing). This took several iterations to get working properly in Hydra and Katana, but now does, with the internal version of this proposed schema.
+* **Must be able to sparsely 'promote' instances** - typically an environment will be laid out and referenced into sequences prior to knowing where action will take place.  Often, some number of PointInstancer-dressed models must interact with characters, which is difficult.  Therefore, we must facilitate "promoting" an instance into full, hero geometry that can be collided against, deformed, etc.  To facilitate this, the schema must minimally provide a means of sparsely pruning out certain, identified instances without needing to re-author all of the vectorized transformation-related attributes and primvars.  
+
+## FX Department Needs
+The FX/simulation departments often have higher scalability requirements than sets, ranging into the millions of instances.  Although the prototypes tend to be simpler in FX, each instance is typically animated (whereas instance transforms for sets are generally static), and instances may be ephemeral.  Some examples:
+* Rigid body simulation of Cheetos scattering onto the floor
+* Animated particulate matter in a fish tank
+* Foreground grains of sand on a beach, for (very) close-up shots
+
+The only new requirement this adds beyond those already established for sets' needs is:
+* **Instances must be optionally identifiable by an integer ID, not just their position in the transform arrays** - this allows instances to retain their identity as other instances are birthed and die over time, and therefore provides a stable means of pruning instances.
+
+# Schema
+
+# Pipeline Support for PointInstancer
+
+## Hydra/UsdImaging
+
+## Houdini
+
+## Katana
+
+## Maya
