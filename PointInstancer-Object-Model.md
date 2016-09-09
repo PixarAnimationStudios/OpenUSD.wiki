@@ -1,7 +1,7 @@
 # Introduction
 Several years prior to developing general [scene-level instancing](http://openusd.org/docs/USD-Glossary.html#USDGlossary-Instancing) in USD, at Pixar we were using a specialized point/array/table instancer consisting of a schema, optimized drawing support in Hydra, and plugin support in Katana (read only), Houdini, Presto, and Maya (export only). Today, even though scene-level instancing is broadly deployed in our pipeline, there are still scalability use cases for a vectorized instancer over having many prim-instances: when the number of instances grows to the tens or hundreds of thousands or more (largest instancer to-date in production had around nine million instances) *and* the need to interact with individual instances is small, an instancer will load faster and consume less memory than individual prim-instances.
 
-Our Houdini plugins rely on pointInstancers as they map so closely to Houdini's instancing model; therefore to enable open-sourcing of those plugins, we are reformulating our internal pointInstancer - mostly simplifying, plus applying some lessons learned from earlier versions - for inclusion in [UsdGeom](http://openusd.org/docs/api/usd_geom_page_front.html).
+Our Houdini plugins rely on pointInstancers as they map closely to Houdini's instancing model; therefore to enable open-sourcing of those plugins, we are reformulating our internal pointInstancer - mostly simplifying, plus applying some lessons learned from earlier versions - for inclusion in [UsdGeom](http://openusd.org/docs/api/usd_geom_page_front.html).
 
 This document attempts to define the motivation and expected behaviors for the PointInstancer schema, then provide the details of the schema itself, and finally discuss the kinds of integration we expect to provide in DCC plugins.
 
@@ -31,6 +31,21 @@ The only new requirement this adds beyond those already established for sets' ne
 * **Instances must be optionally identifiable by an integer ID, not just their position in the transform arrays** - this allows instances to retain their identity as other instances are birthed and die over time, and therefore provides a stable means of pruning instances.
 
 # Schema
+
+ **class UsdGeomPointInstancer Properties**
+
+| Name | Type | Required | Description |
+| ---- | ---- | -------- | ------------ |
+| prototypes | [relationship](http://openusd.org/docs/USD-Glossary.html#USDGlossary-Relationship) | Yes | Ordered targets for prototype roots; can be located anywhere in the scenegraph that is convenient, although we promote organizing prototypes as children of the PointInstancer.  Since relationships are uniform, cannot be animated. |
+| protoIndices | int[] | Yes | Per instance index into 'prototypes' relationship that identifies what geometry should be drawn for this instance.  Topology attribute - can be animated, but at a potential performance impact for streaming. |
+| positions | point3f[] | Yes | Per instance position.  The PointInstancer prim's [LocalToWorld transformation](http://openusd.org/docs/api/class_usd_geom_imageable.html#a2b1d4c9be22af033a4436c60ac4f1f72) is applied to these positions. |
+| orientations | quath[] | No | If authored, per-instance orientation of each instance about the prototype's origin (as defined by application of the prototype's own transformation).  Expressed as a half-precision quaternion, since, although we stipulate the quaternion shall be normalized prior to consumption, we expect most clients to be authoring unit or near-unit length quaternions, for which half-precision is more than adequate. |
+| scales | float3[] | No | If authored, per-instance non-uniform scale to be applied to each instance, before any rotation is applied. |
+| velocities | vector3f[] | No | If authored, per-instance velocity vector to be used for motion-blurring position.  Velocities should be considered mandatory for motion-blur if **protoIndices** is animated. |
+| angularVelocities | vector3f[] | No | If authored, per-instance angular velocity vector to be used for motion-blurring orientation.  Velocities should be considered mandatory for motion-blur if **protoIndices** is animated. |
+| ids | int64[] | No | If authored, specifies a numeric identifier for each instance, which will be consulted for all pruning-related behaviors. If unauthored, all pruning behaviors refer simply to instances by their element index. |
+| primVars:any_constant_primVars_you_want | anyType[] | No | The UsdGeomImageable primvar API's can be used to author primvars on a PointInstancer, with the understanding that each "element" (as determined by the primvar's elementSize) is applied as a constant primvar to the instance. |
+
 
 # Pipeline Support for PointInstancer
 
