@@ -34,8 +34,8 @@ The only new requirement this adds beyond those already established for sets' ne
 
  **class UsdGeomPointInstancer Properties**
 
-| Name | Type | Required | Description |
-| ---- | ---- | -------- | ------------ |
+| Name | Type | Required | Description                         |
+| ---- | ---- | -------- | ------------------------------------ |
 | prototypes | [relationship](http://openusd.org/docs/USD-Glossary.html#USDGlossary-Relationship) | Yes | Ordered targets for prototype roots; can be located anywhere in the scenegraph that is convenient, although we promote organizing prototypes as children of the PointInstancer.  Since relationships are uniform, cannot be animated. |
 | protoIndices | int[] | Yes | Per instance index into 'prototypes' relationship that identifies what geometry should be drawn for this instance.  Topology attribute - can be animated, but at a potential performance impact for streaming. |
 | positions | point3f[] | Yes | Per instance position.  The PointInstancer prim's [LocalToWorld transformation](http://openusd.org/docs/api/class_usd_geom_imageable.html#a2b1d4c9be22af033a4436c60ac4f1f72) is applied to these positions. |
@@ -44,7 +44,7 @@ The only new requirement this adds beyond those already established for sets' ne
 | velocities | vector3f[] | No | If authored, per-instance velocity vector to be used for motion-blurring position.  Velocities should be considered mandatory for motion-blur if **protoIndices** is animated. |
 | angularVelocities | vector3f[] | No | If authored, per-instance angular velocity vector to be used for motion-blurring orientation.  Velocities should be considered mandatory for motion-blur if **protoIndices** is animated. |
 | ids | int64[] | No | If authored, specifies a numeric identifier for each instance, which will be consulted for all pruning-related behaviors. If unauthored, all pruning behaviors refer simply to instances by their element index. |
-| primVars:any_constant_primVars_you_want | anyType[] | No | The UsdGeomImageable primvar API's can be used to author primvars on a PointInstancer, with the understanding that each "element" (as determined by the primvar's elementSize) is applied as a constant primvar to the instance. |
+| primVars:anyName | anyType[] | No | The UsdGeomImageable primvar API's can be used to author primvars on a PointInstancer, with the understanding that each "element" (as determined by the primvar's elementSize) is applied as a constant primvar to the instance. |
 
 
 # Pipeline Support for PointInstancer
