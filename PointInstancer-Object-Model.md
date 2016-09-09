@@ -44,7 +44,7 @@ The only new requirement this adds beyond those already established for sets' ne
 | velocities | vector3f[] | No | If authored, per-instance velocity vector to be used for motion-blurring position.  Velocities should be considered mandatory for motion-blur if **protoIndices** is animated. |
 | angularVelocities | vector3f[] | No | If authored, per-instance angular velocity vector to be used for motion-blurring orientation.  Velocities should be considered mandatory for motion-blur if **protoIndices** is animated. |
 | ids | int64[] | No | If authored, specifies a numeric identifier for each instance, which will be consulted for all pruning-related behaviors. If unauthored, all pruning behaviors refer simply to instances by their element index. |
-| primVars:anyName | anyType[] | No | The UsdGeomImageable primvar API's can be used to author primvars on a PointInstancer, with the understanding that each "element" (as determined by the primvar's elementSize) is applied as a constant primvar to the instance. |
+| primVars:anyName | anyType[] | No | The [UsdGeomImageable primvar API's](http://openusd.org/docs/api/class_usd_geom_imageable.html#a72d79c0de6ee2544fb4d9c3e48ca4533) can be used to author primvars on a PointInstancer, with the understanding that each "element" (as determined by the primvar's elementSize) is applied as a constant primvar to the instance. |
 
 
 # Pipeline Support for PointInstancer
