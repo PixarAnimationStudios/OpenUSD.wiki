@@ -52,6 +52,11 @@ The only new requirements this adds beyond those already established for sets' n
 
 # Function and API
 
+## Why the Level of Indirection For Prototypes?
+Why not just encode the prototype of each instance as an array of strings and dispense with the linearized relationship targets?  Two reasons:
+1. Strings are a fragile way to encode namespace locations, because there is no way for USD to know what strings should get special treatment to remap their values appropriately as files get referenced and namespaces get concatenated and/or renamed.
+2. Relationships are list-editable, which means we can make very sparse changes non-destructively.  For example we can, in a stronger layer, swap out one prototype for another without needing to reauthor all of the *prototIndices* attribute values.
+
 ## Transformation Applied to an Instance 
 
 ## Helper API's
