@@ -54,10 +54,18 @@ The only new requirements this adds beyond those already established for sets' n
 
 ## Why the Level of Indirection For Prototypes?
 Why not just encode the prototype of each instance as an array of strings and dispense with the linearized relationship targets?  Two reasons:
+
 1. Strings are a fragile way to encode namespace locations, because there is no way for USD to know what strings should get special treatment to remap their values appropriately as files get referenced and namespaces get concatenated and/or renamed.
-2. Relationships are list-editable, which means we can make very sparse changes non-destructively.  For example we can, in a stronger layer, swap out one prototype for another without needing to reauthor all of the *prototIndices* attribute values.
+1. Relationships are list-editable, which means we can make very sparse changes non-destructively.  For example we can, in a stronger layer, swap out one prototype for another without needing to reauthor all of the *prototIndices* attribute values.
 
 ## Transformation Applied to an Instance 
+For instance *i* evaluated at time *t*:
+
+1. Apply (most locally) the authored transformation for *prototypes[protoIndices[i]]*
+2. If *scales* is authored, next apply the scaling matrix from *scales[i]*
+3. If *orientations* is authored: **if *angularVelocities* is authored**, first multiply *orientations[i]* by the unit quaternion derived by scaling *angularVelocities[i]* by the time differential from the left-bracketing timeSample for *orientation* to the requested evaluation time *t*, storing the result in *R*, **else** assign *R* directly from *orientations[i]*.  Apply the rotation matrix derived from *R*.
+4. Apply the translation derived from *positions[i]*. If *velocities* is authored**, apply the translation deriving from *velocities[i]* scaled by the time differential from the left-bracketing timeSample for *positions* to the requested evaluation time *t*.
+5. Least locally, apply the transformation authored on the PointInstancer prim itself (or the [LocalToWorldTransform](http://openusd.org/docs/api/class_usd_geom_imageable.html#a2b1d4c9be22af033a4436c60ac4f1f72) of the PointInstancer to put the instance directly into world space)
 
 ## Helper API's
 The schema class will include a number of helper computations:
