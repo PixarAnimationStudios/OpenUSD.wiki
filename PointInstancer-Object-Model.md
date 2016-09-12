@@ -64,7 +64,7 @@ For instance *i* evaluated at time *t*:
 1. Apply (most locally) the authored transformation for *prototypes[protoIndices[i]]*
 2. If *scales* is authored, next apply the scaling matrix from *scales[i]*
 3. If *orientations* is authored: **if *angularVelocities* is authored**, first multiply *orientations[i]* by the unit quaternion derived by scaling *angularVelocities[i]* by the time differential from the left-bracketing timeSample for *orientation* to the requested evaluation time *t*, storing the result in *R*, **else** assign *R* directly from *orientations[i]*.  Apply the rotation matrix derived from *R*.
-4. Apply the translation derived from *positions[i]*. If *velocities* is authored**, apply the translation deriving from *velocities[i]* scaled by the time differential from the left-bracketing timeSample for *positions* to the requested evaluation time *t*.
+4. Apply the translation derived from *positions[i]*. If *velocities* is authored, apply the translation deriving from *velocities[i]* scaled by the time differential from the left-bracketing timeSample for *positions* to the requested evaluation time *t*.
 5. Least locally, apply the transformation authored on the PointInstancer prim itself (or the [LocalToWorldTransform](http://openusd.org/docs/api/class_usd_geom_imageable.html#a2b1d4c9be22af033a4436c60ac4f1f72) of the PointInstancer to put the instance directly into world space)
 
 ## Helper API's
@@ -76,9 +76,16 @@ The schema class will include a number of helper computations:
 # Pipeline Support for PointInstancer
 
 ## Hydra/UsdImaging
+UsdImaging via Hydra will fully support the PointInstancer encoding, including:
+
+* imaging nested (recursive) PointInstancers correctly
+* Allow for picking and highlighting of individual instances (when PointInstancers are nested, only the instances of the top-level PointInstancer can be individually picked)
 
 ## Houdini
+The (coming soon) open USD Houdini plugins will import PointInstancers to a packed prim form, and will export the same packed prim form to UsdGeomPointInstancer prims.
 
 ## Katana
+PxrUsdIn will translate into PointInstancers into a new op/location-type *instanceArray* that preserves the spirit of vectorized instancing, which the Renderman backend (*Rfk* - renderman for katana) will know how to translate into Renderman native instancing.
 
 ## Maya
+Initially, no support in Maya. We welcome contributions/ideas in this area.  Internally, we have a custom Node that roughly mirrors the data layout of a PointInstancer, which we use in our custom set-construction plugins.  If interest is strong, we will consider cleaning up and opening the custom node to allow at least import, editing, and re-export from Maya.  There are other Maya authoring tools that can produce data that could export as PointInstancers, for sure.
