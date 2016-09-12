@@ -46,10 +46,18 @@ The only new requirements this adds beyond those already established for sets' n
 | velocities | vector3f[] | No | If authored, per-instance velocity vector to be used for motion-blurring position.  Velocities should be considered mandatory for motion-blur if **protoIndices** is animated. |
 | angularVelocities | vector3f[] | No | If authored, per-instance angular velocity vector to be used for motion-blurring orientation.  Velocities should be considered mandatory for motion-blur if **protoIndices** is animated. |
 | ids | int64[] | No | If authored, specifies a numeric identifier for each instance, which will be consulted for all pruning-related behaviors. If unauthored, all pruning behaviors refer simply to instances by their element index. |
-| inactiveIds | listOp(int64) | No | If authored, this metadatum on the prim provides a [list editable](http://openusd.org/docs/USD-Glossary.html#USDGlossary-ListEditing) set of ids to prune, *over all time* . We use this metadatum to prune instances that have been "promoted" to addressable (in the scenegraph) hero geometry. |
+| inactiveIds | listOp(int64) | No | If authored, this *metadatum* on the prim provides a [list editable](http://openusd.org/docs/USD-Glossary.html#USDGlossary-ListEditing) set of ids to prune, *over all time*, similarly to how [activation](http://openusd.org/docs/USD-Glossary.html#USDGlossary-Active/Inactive) works for prims in USD. We use this metadatum to prune instances that have been "promoted" to addressable (in the scenegraph) hero geometry. |
 | invisibleIds | int64[] | No | If authored, represents a time-varying list of ids to prune.  Because invisibleIds is meant to be animated, it must be an attribute (rather than a metadatum), and therefore cannot be list-edited in stronger layers.  That means that in order to change a single sample i a stringer layer, one must re-encode the entire dataset in the layer. |
 | primVars:anyName | anyType[] | No | The [UsdGeomImageable primvar API's](http://openusd.org/docs/api/class_usd_geom_imageable.html#a72d79c0de6ee2544fb4d9c3e48ca4533) can be used to author primvars on a PointInstancer, with the understanding that each "element" (as determined by the primvar's elementSize) is applied as a constant primvar to the instance. |
 
+# Function and API
+
+## Transformation Applied to an Instance 
+
+## Helper API's
+The schema class will include a number of helper computations:
+* **Computing the 4x4 transform for each instance at a given time,** which will resolve and apply pruning, consult and apply velocity and angularVelocity if present, and utilize multiple cores for the computation when available.
+* **Resolve pruning to a bitfield for a given time,** for clients that need more granular access to per-instance data (e.g. primvars), a helper will factor both *inactiveIds* and *invisibleIds* to return a bitfield whose length is the same as *indices* at the given time, indicating whether each element should be considered present.
 
 # Pipeline Support for PointInstancer
 
