@@ -20,7 +20,7 @@ The requirements deriving from these needs, beyond the most basic, that the enco
 * **Prototypes must be animatable** - which means that if the sources for the prototypes on the UsdStage have timeSampled animation, it will be honored. This allows us to apply "keep alive" or simulated, wind-driven motion to trees and other vegetation scattered in PointInstancers.
 * **PointInstancer prototypes can themselves contain PointInstancers** - or stated more broadly, there is no restriction on what geometry a prototype can contain, or limit to its complexity.  In the forest example, we are PointInstancing trees, each of which may have one or more PointInstancers as part of its own geometry.  For added scalability, typically each prototype itself will be a [native, scene-level instance](http://openusd.org/docs/USD-Glossary.html#USDGlossary-Instancing). This took several iterations to get working properly in Hydra and Katana, but now does, with the internal version of this proposed schema.
 * **Must be able to sparsely 'promote' instances** - typically an environment will be laid out and referenced into sequences prior to knowing where action will take place.  Often, some number of PointInstancer-dressed models must interact with characters, which is difficult.  Therefore, we must facilitate "promoting" an instance into full, hero geometry that can be collided against, deformed, etc.  To facilitate this, the schema must minimally provide a means of sparsely pruning out certain, identified instances without needing to re-author all of the vectorized transformation-related attributes and primvars.
-* **Must be able to prune instances over time for complexity reduction** - Since most "final frame" rendering is performed a single frame at a time and we want to focus available memory and compute on important scene elements, we find it useful to (roughly) prune a scene to the rendering camera's frustum
+* **Must be able to prune instances over time for complexity reduction** - Since most "final frame" rendering is performed a single frame at a time and we want to focus available memory and compute on important scene elements, we find it useful to (roughly) prune a scene to the rendering camera's frustum.  In any sequence in which wither the camera or PointInstanced elements are moving, the elements visible to the camera may change over the course of the sequence.  Since we would like the ability to precompute and cache the results of this culling operation, we must be able to make instances invisible over (potentially) only certain time intervals. 
 
 ## FX Department Needs
 The FX/simulation departments often have higher scalability requirements than sets, ranging into the millions of instances.  Although the prototypes tend to be simpler in FX, each instance is typically animated (whereas instance transforms for sets are generally static), and instances may be ephemeral.  Some examples:
@@ -28,8 +28,9 @@ The FX/simulation departments often have higher scalability requirements than se
 * Animated particulate matter in a fish tank
 * Foreground grains of sand on a beach, for (very) close-up shots
 
-The only new requirement this adds beyond those already established for sets' needs is:
+The only new requirements this adds beyond those already established for sets' needs is:
 * **Instances must be optionally identifiable by an integer ID, not just their position in the transform arrays** - this allows instances to retain their identity as other instances are birthed and die over time, and therefore provides a stable means of pruning instances.
+* **Per-instance velocity and angular velocity** - because when the instance-set topology is not stable from frame to frame, we cannot use linear interpolation between samples to effect motion-blur.
 
 # Schema
 
