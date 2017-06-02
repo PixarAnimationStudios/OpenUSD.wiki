@@ -76,16 +76,19 @@ The schema class will include a number of helper computations:
 # Pipeline Support for PointInstancer
 
 ## Hydra/UsdImaging
-UsdImaging via Hydra will fully support the PointInstancer encoding, including:
+UsdImaging via Hydra supports the PointInstancer encoding, including:
 
 * imaging nested (recursive) PointInstancers correctly
-* Allow for picking and highlighting of individual instances (when PointInstancers are nested, only the instances of the top-level PointInstancer can be individually picked)
+** Allow for picking and highlighting of individual instances (when PointInstancers are nested, only the instances of the top-level PointInstancer can be individually picked)
+**Limitations as of 6/1/2017**
+* Does not yet honor velocities or angularVelocities in computing interpolated positions
+* Does not yet properly handle inactiveIds/invisibleIds
 
 ## Houdini
-The (coming soon) open USD Houdini plugins will import PointInstancers to a packed prim form, and will export the same packed prim form to UsdGeomPointInstancer prims.
+The (imminent) open USD Houdini plugins will import PointInstancers to a packed prim form, and will export the same packed prim form to UsdGeomPointInstancer prims.  It can also export native Houdini instancing idioms to PointInstancer.
 
 ## Katana
-PxrUsdIn will translate into PointInstancers into a new op/location-type *instanceArray* that preserves the spirit of vectorized instancing, which the Renderman backend (*Rfk* - renderman for katana) will know how to translate into Renderman native instancing.
+PxrUsdIn translates PointInstancers into a new op/location-type *instanceArray* that preserves the spirit of vectorized instancing, which the Renderman backend (*Rfk* - renderman for katana) knows how to translate into Renderman native instancing.
 
 ## Maya
 Initially, no support in Maya. We welcome contributions/ideas in this area.  Internally, we have a custom Node that roughly mirrors the data layout of a PointInstancer, which we use in our custom set-construction plugins.  If interest is strong, we will consider cleaning up and opening the custom node to allow at least import, editing, and re-export from Maya.  There are other Maya authoring tools that can produce data that could export as PointInstancers, for sure.
