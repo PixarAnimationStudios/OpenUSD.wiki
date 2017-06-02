@@ -79,7 +79,7 @@ The schema class will include a number of helper computations:
 UsdImaging via Hydra supports the PointInstancer encoding, including:
 
 * imaging nested (recursive) PointInstancers correctly
-** Allow for picking and highlighting of individual instances (when PointInstancers are nested, only the instances of the top-level PointInstancer can be individually picked)
+* Allow for picking and highlighting of individual instances (when PointInstancers are nested, only the instances of the top-level PointInstancer can be individually picked)  
 **Limitations as of 6/1/2017**
 * Does not yet honor velocities or angularVelocities in computing interpolated positions
 * Does not yet properly handle inactiveIds/invisibleIds
