@@ -7,7 +7,7 @@ This document attempts to define the motivation and expected behaviors for the P
 
 # PointInstancer Behaviors
 
-The proposed PointInstancer schema is very similar to [Houdini's point instancing scheme](http://www.sidefx.com/docs/houdini15.0/copy/instanceattrs), with a few simplifications in terms of specifying the per-instance transforms, and a few extra features designed to meet the needs of migrating this kind of data down a CG pipeline.  The PointInstancer schema must meet the needs of our sets/environments department, and the needs of our FX department.
+The proposed PointInstancer schema is very similar to [Houdini's point instancing scheme](https://www.sidefx.com/docs/houdini19.0/copy/instanceattrs), with a few simplifications in terms of specifying the per-instance transforms, and a few extra features designed to meet the needs of migrating this kind of data down a CG pipeline.  The PointInstancer schema must meet the needs of our sets/environments department, and the needs of our FX department.
 
 ## Sets Department Needs
 The sets department relies on PointInstancers for dressing large numbers of simple and complex geometries, typically in the tens to hundreds of thousands of instances of one to tens of "prototypes".  Some examples:
