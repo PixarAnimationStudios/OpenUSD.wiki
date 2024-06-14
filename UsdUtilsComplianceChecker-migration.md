@@ -20,7 +20,7 @@ The following rules need to be migrated to the new validation framework.
 |9|To do |tbd |MissingReferenceChecker|coreUSD|Composed USD Stage should not contain any unresolvable asset dependencies, in every variant(s) of the asset, when using default asset resolver.|
 |10|To do |tbd |StageMetadataChecker|coreUSD|Various usdStage metadata checks, such as upAxis, metersPerUnit, defaultPrim.|
 |11|To do |tbd |PrimEncapsulationRule|coreUSD, usdGeom, usdShade|Though this is a generic rule, currently it only is being used to test for UsdGeomBoundable and UsdShade related concepts. (1) Boundables may not be nested under Gprims (2) Connectable prims (eg Shaders, Materials, etc) can only be nested inside other container-like connected prims.|
-|12|To do |tbd |NormalMapTexture|UsdPreviewSurface(usdShadeShader)|Rule governing nodes that feed the inputs:normal of a UsdPreviewSurface.|
+|12|To do |tbd |NormalMapTexture|UsdPreviewSurface (usdShadeShader)|Rule governing nodes that feed the inputs:normal of a UsdPreviewSurface.|
 |13|To do |tbd |MaterialBindingAPIAppliedChecker|UsdShade|A prim providing a material binding, must have MaterialBindingAPI applied. (This and other APISchema based test might get bundled in a generic coreUSD test instead of specific multiple domain level tests)|
 |14|To do |tbd |ShaderPropertyTypeConformanceChecker|UsdShadeShader|UsdShadeShader property types must conform to property types from their sdr representations.|
 |15|To do |tbd |SkelBindingAPIAppliedChecker|UsdSkel|A prim providing a skelBinding properties, must have SkelBindingAPI applied. (This and other APISchema based test might get bundled in a generic coreUSD test instead of specific multiple domain level tests)|
@@ -28,3 +28,13 @@ The following rules need to be migrated to the new validation framework.
 |17|To do |tbd |CompressionChecker|usdz|Files within usdz package should not be compressed or encrypted.|
 
 # Helpful References
+- [USD Validation Proposal](https://github.com/PixarAnimationStudios/OpenUSD-proposals/proposals/usd-validation-framework) [Recording](https://wiki.aswf.io/display/WGUSD/Presentations)
+- [usdCore example](https://github.com/PixarAnimationStudios/OpenUSD/blob/dev/pxr/usd/usd/coreValidators.cpp)
+- [usdShade example](https://github.com/PixarAnimationStudios/OpenUSD/blob/dev/pxr/usd/usdShade/validators.cpp)
+
+# Best Practices
+* “Keyword” metadata for a validator belonging to a schemaDomain should be: <SchemaDomain>Validators , Example: UsdCoreValidators, UsdShadeValidators.
+* Prefix plugin based validators with plugin name. Example: “usd:CompositionErrorTest”, “usdShade:ShaderSdrCompliance”.
+* Provide public tokens for validator name and keyword metadata. Examples: [usdCore]( https://github.com/PixarAnimationStudios/OpenUSD/blob/dev/pxr/usd/usd/validatorTokens.h) | [usdShade](https://github.com/PixarAnimationStudios/OpenUSD/blob/dev/pxr/usd/usdShade/validatorTokens.h)
+* Logical encapsulation of Validator rules.
+* Granular validation rules using PrimValidateTask vs StageValidateTask (for improved performance)
