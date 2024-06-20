@@ -18,7 +18,7 @@ The following rules need to be migrated to the new validation framework.
 |7|To do |tbd |ARKitMaterialBindingChecker|ARKit|material binding rels must have valid taget|
 |8|To do |tbd |ARKitFileExtensionChecker|ARKit|Only layers and textures are allowed in a package.|
 |9|To do |tbd |MissingReferenceChecker|coreUSD|Composed USD Stage should not contain any unresolvable asset dependencies, in every variant(s) of the asset, when using default asset resolver.|
-|10|In Progress|beersandrew|StageMetadataChecker|coreUSD|Various usdStage metadata checks, such as upAxis, metersPerUnit, defaultPrim.|
+|10|PR submitted|beersandrew|StageMetadataChecker|coreUSD|Various usdStage metadata checks, such as upAxis, metersPerUnit, defaultPrim.|
 |11|To do |tbd |PrimEncapsulationRule|coreUSD, usdGeom, usdShade|Though this is a generic rule, currently it only is being used to test for UsdGeomBoundable and UsdShade related concepts. (1) Boundables may not be nested under Gprims (2) Connectable prims (eg Shaders, Materials, etc) can only be nested inside other container-like connected prims.|
 |12|To do |tbd |NormalMapTexture|UsdPreviewSurface (usdShadeShader)|Rule governing nodes that feed the inputs:normal of a UsdPreviewSurface.|
 |13|To do |tbd |MaterialBindingAPIAppliedChecker|UsdShade|A prim providing a material binding, must have MaterialBindingAPI applied. (This and other APISchema based test might get bundled in a generic coreUSD test instead of specific multiple domain level tests)|
